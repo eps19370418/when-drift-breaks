@@ -99,3 +99,17 @@ Data redistributed from Yahoo Finance under their terms of use.
   note   = {Manuscript submitted for publication}
 }
 ```
+
+## Offline feature construction benchmark
+
+Run `python reproduce/benchmark_features.py` from the repository root to
+time the three feature builders on 260 synthetic business days. Shared
+columns are checked on the dates retained by each successive builder.
+Times are **cumulative** because each builder calls the preceding one.
+Do not add them together. This excludes map fitting, particle filtering
+and replay, and reads no saved model.
+
+Each case checks repeated outputs against a warm-up and reports median wall
+and process CPU times over three runs. Peak Python allocations are measured
+separately with `tracemalloc` and exclude some native memory. Compare runs
+on the same machine. No market data download is required.
